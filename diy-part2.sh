@@ -28,3 +28,16 @@ exit 0
 EOF
 chmod +x package/base-files/files/etc/uci-defaults/99-clean-feeds
 
+# 创建 OpenClash 内核存放目录
+mkdir -p files/etc/openclash/core
+
+# 下载最新版 Meta (Mihomo) x86_64 通用兼容版内核并解压为 clash_meta
+GH_HOST="https://github.com"
+REPO_PATH="MetaCubeX/mihomo/releases/latest/download"
+CORE_FILE="mihomo-linux-amd64-compatible.gz"
+
+wget -qO- "${GH_HOST}/${REPO_PATH}/${CORE_FILE}" | gunzip -c > files/etc/openclash/core/clash_meta
+
+# 赋予可执行权限
+chmod 0755 files/etc/openclash/core/clash_meta
+
